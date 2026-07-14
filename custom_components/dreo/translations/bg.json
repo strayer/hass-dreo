@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Целева влажност (режим сън)"
       },
+      "off_timer": {
+        "name": "Таймер за изключване"
+      },
       "ambient_light_threshold_low": {
         "name": "Долен праг на ambient осветление"
       },

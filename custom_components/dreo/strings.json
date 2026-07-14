@@ -248,6 +248,9 @@
       "sleep_target_humidity": {
         "name": "Sleep Target Humidity"
       },
+      "off_timer": {
+        "name": "Off Timer"
+      },
       "ambient_light_threshold_low": {
         "name": "Ambient Light Humidity Low Threshold"
       },

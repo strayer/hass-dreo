@@ -51,7 +51,7 @@ class TestDreoEvaporativeCoolers(IntegrationTestBase):
                 assert len(pydreo_ec.preset_modes) > 0
 
             numbers = number.get_entries([pydreo_ec])
-            self.verify_expected_entities(numbers, ["Target Humidity"])
+            self.verify_expected_entities(numbers, ["Off Timer", "Target Humidity"])
 
             sensors = sensor.get_entries([pydreo_ec])
             self.verify_expected_entities(sensors, ["Temperature", 'Target Humidity Reached', "Humidity", "Use since cleaning"])
@@ -93,7 +93,7 @@ class TestDreoEvaporativeCoolers(IntegrationTestBase):
             numbers = number.get_entries([pydreo_ec])
             self.verify_expected_entities(
                 numbers,
-                ["Fog Level", "Horizontal Angle", "Horizontal Oscillation Angle Left", "Horizontal Oscillation Angle Right", "Target Humidity"],
+                ["Fog Level", "Horizontal Angle", "Horizontal Oscillation Angle Left", "Horizontal Oscillation Angle Right", "Off Timer", "Target Humidity"],
             )
 
             sensors = sensor.get_entries([pydreo_ec])

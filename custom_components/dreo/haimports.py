@@ -64,7 +64,7 @@ from homeassistant.components.switch import SwitchEntity, SwitchEntityDescriptio
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
 
-from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberEntityDescription
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberEntityDescription, NumberMode
 
 from homeassistant.components.select import SelectEntity, SelectEntityDescription
 
@@ -85,6 +85,7 @@ from homeassistant.const import (
     STATE_OFF,
     STATE_ON,
     UnitOfTemperature,
+    UnitOfTime,
     CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
 )
 

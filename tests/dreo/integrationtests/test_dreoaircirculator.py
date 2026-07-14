@@ -950,4 +950,4 @@ class TestDreoAirCirculator(IntegrationTestBase):
             switches = switch.get_entries([pydreo_fan])
             self.verify_expected_entities(switches, ["Adaptive Brightness", "Child Lock", "Display Light", "Horizontally Oscillating", "Panel Sound", "Vertically Oscillating"])
             numbers = number.get_entries([pydreo_fan])
-            self.verify_expected_entities(numbers, ["Horizontal Angle", "Horizontal Oscillation Angle Left", "Horizontal Oscillation Angle Right", "Vertical Angle", "Vertical Oscillation Angle Bottom", "Vertical Oscillation Angle Top"])
+            self.verify_expected_entities(numbers, ["Horizontal Angle", "Horizontal Oscillation Angle Left", "Horizontal Oscillation Angle Right", "Off Timer", "Vertical Angle", "Vertical Oscillation Angle Bottom", "Vertical Oscillation Angle Top"])

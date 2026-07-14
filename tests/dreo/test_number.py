@@ -49,6 +49,14 @@ class TestDreoNumberHA(TestDeviceBase):
         keys = [e.entity_description.key for e in entities]
         assert "Vertical Angle" in keys
 
+    def test_number_get_entries_off_timer(self):
+        """Test number entity creation for off_timer."""
+        device = self.create_mock_device(name="Test Tower Fan", serial_number="TF001", features={"off_timer": 0})
+
+        entities = number.get_entries([device])
+        keys = [e.entity_description.key for e in entities]
+        assert "Off Timer" in keys
+
     def test_number_get_entries_empty(self):
         """Test that devices without number features get no number entities."""
         device = self.create_mock_device(name="Simple Fan", serial_number="FAN001", features={"is_on": True, "fan_speed": 3})

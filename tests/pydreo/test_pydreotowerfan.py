@@ -102,6 +102,29 @@ class TestPyDreoTowerFan(TestBase):
             fan.oscillating = True
             mock_send_command.assert_called_once_with(fan, {SHAKEHORIZON_KEY: True})
 
+        # Test off timer.  Initial state fixture has {"du": 0, "ts": 0}.
+        assert fan.is_feature_supported("off_timer") is True
+        assert fan.off_timer == 0
+
+        with patch(PATCH_SEND_COMMAND) as mock_send_command:
+            fan.off_timer = 127
+            mock_send_command.assert_called_once_with(fan, {TIMEROFF_KEY: 127})
+
+        # Server pushes report the timer either as a dict or a plain int
+        fan.handle_server_update({REPORTED_KEY: {TIMEROFF_KEY: {"du": 127, "ts": 1784052511}}})
+        assert fan.off_timer == 127
+
+        fan.handle_server_update({REPORTED_KEY: {TIMEROFF_KEY: 60}})
+        assert fan.off_timer == 60
+
+        with patch(PATCH_SEND_COMMAND) as mock_send_command:
+            fan.off_timer = 60
+            mock_send_command.assert_not_called()
+
+        with patch(PATCH_SEND_COMMAND) as mock_send_command:
+            fan.off_timer = 0
+            mock_send_command.assert_called_once_with(fan, {TIMEROFF_KEY: 0})
+
     def test_HTF010S(self):  # pylint: disable=invalid-name
         """Load fan and test sending commands."""
 

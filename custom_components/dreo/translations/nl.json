@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Doelvochtigheid (slaapstand)"
       },
+      "off_timer": {
+        "name": "Uitschakeltimer"
+      },
       "ambient_light_threshold_low": {
         "name": "Ondergrens vochtigheid sfeerverlichting"
       },

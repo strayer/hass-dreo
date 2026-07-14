@@ -19,6 +19,7 @@ from .constant import (
     CHILDLOCKON_KEY,
     LOCATEMEON_KEY,
     PM25_KEY,
+    TIMEROFF_KEY,
     TemperatureUnit,
     SPEED_RANGE,
     DreoDeviceSetting,
@@ -80,6 +81,7 @@ class PyDreoFanBase(PyDreoBaseDevice):
         self._child_lock_on = None
         self._locate_me_on = None
         self._pm25 = None
+        self._timer_off = None
 
     def parse_speed_range(self, details: Dict[str, list]) -> tuple[int, int]:
         """Parse the speed range from the details."""
@@ -384,6 +386,25 @@ class PyDreoFanBase(PyDreoBaseDevice):
             raise NotImplementedError("PyDreoFanBase: Attempting to set pm25 on a device that doesn't support.")
 
     @property
+    def off_timer(self) -> int:
+        """Get the off timer duration in minutes. 0 means no timer is set."""
+        return self._timer_off
+
+    @off_timer.setter
+    def off_timer(self, value: int) -> None:
+        """Set the off timer duration in minutes. 0 cancels the timer."""
+        _LOGGER.debug("off_timer: off_timer.setter")
+
+        if self._timer_off is not None:
+            new_value = int(value)
+            if self._timer_off == new_value:
+                _LOGGER.debug("off_timer: off_timer - value already %s, skipping command", new_value)
+                return
+            self._send_command(TIMEROFF_KEY, new_value)
+        else:
+            raise NotImplementedError("PyDreoFanBase: Attempting to set off_timer on a device that doesn't support.")
+
+    @property
     def childlockon(self) -> bool:
         """Is the child lock on?"""
         return self._child_lock_on
@@ -459,6 +480,13 @@ class PyDreoFanBase(PyDreoBaseDevice):
         self._locate_me_on = self.get_state_update_value(state, LOCATEMEON_KEY)
         self._pm25 = self.get_state_update_value(state, PM25_KEY)
 
+        # REST state reports the off timer as {"du": <minutes>, "ts": <set-time>}
+        timeroff = self.get_state_update_value(state, TIMEROFF_KEY)
+        if isinstance(timeroff, dict):
+            self._timer_off = timeroff.get("du")
+        elif isinstance(timeroff, int):
+            self._timer_off = timeroff
+
     def handle_server_update(self, message):
         """Process a websocket update"""
         _LOGGER.debug("handle_server_update: handle_server_update")
@@ -532,3 +560,11 @@ class PyDreoFanBase(PyDreoBaseDevice):
         val_pm25 = self.get_server_update_key_value(message, PM25_KEY)
         if isinstance(val_pm25, int):
             self._pm25 = val_pm25
+
+        # WebSocket pushes report the off timer either as a plain int or as
+        # {"du": <minutes>, "ts": <set-time>} depending on the device.
+        val_timer_off = self.get_server_update_key_value(message, TIMEROFF_KEY)
+        if isinstance(val_timer_off, dict):
+            val_timer_off = val_timer_off.get("du")
+        if isinstance(val_timer_off, int):
+            self._timer_off = val_timer_off

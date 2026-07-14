@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Docelowa wilgotność (tryb snu)"
       },
+      "off_timer": {
+        "name": "Timer wyłączenia"
+      },
       "ambient_light_threshold_low": {
         "name": "Dolny próg wilgotności światła otoczenia"
       },

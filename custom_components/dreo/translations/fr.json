@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Humidité cible (mode sommeil)"
       },
+      "off_timer": {
+        "name": "Minuterie d'arrêt"
+      },
       "ambient_light_threshold_low": {
         "name": "Seuil bas d'humidité lumière d'ambiance"
       },

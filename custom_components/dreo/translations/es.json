@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Humedad objetivo (modo reposo)"
       },
+      "off_timer": {
+        "name": "Temporizador de apagado"
+      },
       "ambient_light_threshold_low": {
         "name": "Umbral luz ambiental bajo"
       },

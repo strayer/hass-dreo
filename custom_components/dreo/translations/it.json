@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Umidità target (modalità sonno)"
       },
+      "off_timer": {
+        "name": "Timer di spegnimento"
+      },
       "ambient_light_threshold_low": {
         "name": "Soglia luce ambientale bassa"
       },

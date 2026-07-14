@@ -237,6 +237,9 @@
       "sleep_target_humidity": {
         "name": "Ziel-Luftfeuchtigkeit (Schlafmodus)"
       },
+      "off_timer": {
+        "name": "Ausschalt-Timer"
+      },
       "ambient_light_threshold_low": {
         "name": "Umgebungslicht Feuchtigkeitsschwelle niedrig"
       },
