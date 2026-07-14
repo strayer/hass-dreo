@@ -1,6 +1,7 @@
 """Dreo API for controling fans."""
 
 import logging
+import time
 from typing import TYPE_CHECKING, Dict
 
 from .constant import (
@@ -400,7 +401,9 @@ class PyDreoFanBase(PyDreoBaseDevice):
             if self._timer_off == new_value:
                 _LOGGER.debug("off_timer: off_timer - value already %s, skipping command", new_value)
                 return
-            self._send_command(TIMEROFF_KEY, new_value)
+            # The device expects the same {du, ts} shape it reports; a plain
+            # int is ignored (verified on a DR-HTF009S).
+            self._send_command(TIMEROFF_KEY, {"du": new_value, "ts": int(time.time())})
         else:
             raise NotImplementedError("PyDreoFanBase: Attempting to set off_timer on a device that doesn't support.")
 
